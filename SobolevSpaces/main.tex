@@ -1,0 +1,92 @@
+
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\input{../preamble.tex}
+
+\title{Notes on Sobolev Spaces}
+\author{Kota Uezono}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{Density}
+
+
+\begin{theorem}
+    Let $m\in\mathbb{N}\cup\{0\}$ and $1\le p<\infty$.
+    Then $C_0^\infty(\mathbb{R}^N)$ is dense in
+    $W^{m,p}(\mathbb{R}^N)$.
+\end{theorem}
+
+\begin{idea}
+    Use mollification to obtain smoothness and
+    a cutoff function to obtain compact support.
+\end{idea}
+
+\begin{proof}
+    Let $\{\rho_\epsilon\}_{\epsilon>0}$ be a family
+    of standard mollifiers, and choose
+    $\chi\in C_0^\infty(\mathbb{R}^N)$ such that
+    $0\le\chi\le1$, $\chi=1$ on $|x|\le1$,
+    and $\chi=0$ on $|x|\ge2$.
+
+    Given $u\in W^{m,p}(\mathbb{R}^N)$ and $\epsilon>0$, set
+    \[
+        \chi_\epsilon(x)=\chi(\epsilon x),
+        \qquad
+        u_\epsilon=\chi_\epsilon(\rho_\epsilon*u).
+    \]
+    Clearly, $u_\epsilon\in C_0^\infty(\mathbb{R}^N)$.
+
+    Let $\alpha$ be a multi-index with $|\alpha|\le m$.
+    By the Leibniz rule,
+    \[
+    \partial^\alpha u_\epsilon
+    =
+    \sum_{\beta\le\alpha}
+    \binom{\alpha}{\beta}
+    (\partial^{\alpha-\beta}\chi_\epsilon)
+    (\rho_\epsilon*\partial^\beta u).
+    \]
+
+    For $\beta\neq\alpha$, we have
+    \[
+    \|\partial^{\alpha-\beta}\chi_\epsilon\|_{L^\infty}
+    =\epsilon^{|\alpha|-|\beta|}\|\partial^{\alpha-\beta}\chi\|_{L^\infty}.
+    \]
+    Since $\|\rho_\epsilon*\partial^\beta u\|_{L^p}$
+    is uniformly bounded by Young's inequality,
+    all these terms converge to zero in $L^p$.
+
+    For $\beta=\alpha$, we have
+    \[
+    \|\chi_\epsilon(\rho_\epsilon*\partial^\alpha u)
+    -\partial^\alpha u\|_{L^p}
+    \le
+    \|\rho_\epsilon*\partial^\alpha u
+    -\partial^\alpha u\|_{L^p}
+    +\|(\chi_\epsilon-1)\partial^\alpha u\|_{L^p}
+    \to0
+    \]
+        
+    by the approximation property of mollifiers
+    and the dominated convergence theorem.
+
+    Consequently,
+    $u_\epsilon\to u$ in $W^{m,p}(\mathbb{R}^N)$.
+\end{proof}
+
+
+
+
+
+
+
+\section{Sobolev Embedding Theorems}
+
+\section{Extension Theorems}
+
+\end{document}
